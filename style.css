@@ -1,0 +1,217 @@
+:root {
+  --bg-dark: #07111f;
+  --bg-mid: #10203b;
+  --bg-accent: #2d6cdf;
+  --card: rgba(11, 20, 37, 0.68);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --text-main: #f7fbff;
+  --text-soft: rgba(247, 251, 255, 0.75);
+  --field-bg: rgba(255, 255, 255, 0.08);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: "Manrope", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, rgba(255, 122, 89, 0.35), transparent 30%),
+    radial-gradient(circle at top right, rgba(45, 108, 223, 0.42), transparent 35%),
+    radial-gradient(circle at bottom center, rgba(28, 194, 173, 0.2), transparent 34%),
+    linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 48%, #071420 100%);
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+body::before {
+  width: 280px;
+  height: 280px;
+  top: -80px;
+  left: -60px;
+  background: rgba(255, 146, 84, 0.32);
+}
+
+body::after {
+  width: 340px;
+  height: 340px;
+  right: -120px;
+  bottom: -120px;
+  background: rgba(46, 109, 255, 0.26);
+}
+
+.container {
+  width: min(92vw, 460px);
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(17, 27, 47, 0.82), rgba(9, 16, 30, 0.72));
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.container h2 {
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+form {
+  margin: 1.5rem 0 0;
+}
+
+form select,
+button,
+input {
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 16px;
+  font: inherit;
+}
+
+.amount p,
+.from p,
+.to p {
+  margin-bottom: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+form input {
+  height: 3.45rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--field-bg);
+  color: var(--text-main);
+  font-size: 1.05rem;
+}
+
+form input::placeholder {
+  color: rgba(247, 251, 255, 0.45);
+}
+
+.dropdown {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.dropdown i {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin-top: 1.3rem;
+}
+
+.select-container img {
+  max-width: 2rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+.select-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(133, 169, 255, 0.35);
+  background: linear-gradient(135deg, #eaf2ff 0%, #d9e7ff 100%);
+}
+
+.select-container select {
+  background: transparent;
+  color: #18324d;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.select-container select option {
+  color: #18324d;
+  background: #f7fbff;
+}
+
+.msg {
+  margin: 1.5rem 0;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+form button {
+  height: 3.5rem;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff8a5c 0%, #f24e8b 45%, #2d6cdf 100%);
+  box-shadow: 0 14px 30px rgba(45, 108, 223, 0.32);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(45, 108, 223, 0.38);
+  filter: saturate(1.05);
+}
+
+form button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 16px;
+  }
+
+  .container {
+    padding: 1.4rem;
+    border-radius: 20px;
+  }
+
+  .dropdown {
+    grid-template-columns: 1fr;
+  }
+
+  .dropdown i {
+    margin: 0.1rem auto;
+    transform: rotate(90deg);
+  }
+}
